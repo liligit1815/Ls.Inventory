@@ -11,13 +11,7 @@ export function calendarDates(from: string, to: string) {
     dates.push(new Date(time).toISOString().slice(0, 10))
   return dates
 }
-export function calendarPadding(firstDate?: string) {
-  return firstDate ? (new Date(firstDate + 'T00:00:00Z').getUTCDay() + 6) % 7 : 0
-}
-export function dateLabel(date: string) {
-  const value = new Date(date + 'T00:00:00Z')
-  return `${value.getUTCMonth() + 1}月${value.getUTCDate()}日`
-}
+
 const unitOrder = new Intl.Collator('zh-CN', { numeric: true })
 function unitAmount(unit = '') {
   const number = unit.normalize('NFKC').replace(/,/g, '').match(/\d+(?:\.\d+)?/)
@@ -44,17 +38,4 @@ export function movementIndex(entries: DailyMovement[]) {
     byDate.get(entry.date)!.set(entry.productId, entry)
   }
   return byDate
-}
-
-export function summarizeDay(items: { product: Pick<Product, 'unit'>; movement: DailyMovement }[]) {
-  const units = new Map<string, { unit: string; inbound: number; outbound: number; netChange: number }>()
-  let inboundCount = 0, outboundCount = 0
-  for (const { product, movement } of items) {
-    const total = units.get(product.unit) ?? { unit: product.unit, inbound: 0, outbound: 0, netChange: 0 }
-    total.inbound += movement.inbound; total.outbound += movement.outbound
-    total.netChange += movement.inbound - movement.outbound
-    units.set(product.unit, total)
-    inboundCount += movement.inboundCount; outboundCount += movement.outboundCount
-  }
-  return { units: [...units.values()], inboundCount, outboundCount }
 }

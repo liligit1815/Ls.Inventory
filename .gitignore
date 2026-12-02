@@ -15,8 +15,7 @@
 .env.*
 !.env.example
 appsettings.Local.json
-src/Ls.Inventory.Api/appsettings.Development.local.json
-.codex_tmp_inventory_analysis/
+/.workbuddy/
 .dev-runtime/
 .artifacts/
 **/appsettings.Production.json
@@ -40,4 +39,4 @@ src/Ls.Inventory.Api/appsettings.Development.local.json
 *.pdb
 /tmp/
 /temp/
-/.codex_tmp_*/
+.codex_tmp_*/

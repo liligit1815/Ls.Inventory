@@ -18,7 +18,7 @@ Windows 家庭版不提供本指南要求的完整 IIS 部署方式。安装需�
 
 ## 二、下载或构建 Windows x64 部署包
 
-使用构建产出的 `LS.Inventory-0.3.3-win-x64.zip`，核对旁边的 SHA-256 校验文件后解压。如从 [GitHub Releases](https://github.com/liligit1815/Ls.Inventory/releases) 下载，需核对附件实际版本。包内 `README-Windows.md` 提供新版 IIS 安装与保留数据升级步骤；已有站点使用 `tools/Prepare-Update.ps1` 准备独立版本目录，不要直接覆盖旧站点。该包包含 win-x64 运行时，仍需 IIS Hosting Bundle 托管模块。
+从[软件下载目录](https://github.com/liligit1815/lispacerelease#readme)的「LS进销存轻量版」一行下载 Windows x64 部署包和对应的 SHA-256 校验文件，核对后解压。包内 `README-Windows.md` 说明首次安装和保留数据升级的步骤。已有站点使用 `tools/Prepare-Update.ps1` 准备独立版本目录。部署包包含 win-x64 运行时，目标机仍需安装 IIS Hosting Bundle。
 
 以下是从源码自行构建的方法：
 
@@ -242,4 +242,4 @@ pg_restore -h 127.0.0.1 -p 15432 -U postgres -W --exit-on-error --no-owner --no-
 | 刷新子页面 404 | 是否发布新后端及完整 wwwroot，是否错误部署为子目录 |
 | Excel 上传 413 | 应用允许最大 10 MB，检查文件大小和 IIS 请求大小配置，不能无限扩大 |
 
-临时启用 web.config 的 stdoutLogEnabled 排查启动问题时，为单独日志目录授予应用池写权限；排查结束立即关闭，日志可能含敏感错误信息，不上传公开仓库。目标生产电脑尚未由本次工作远程安装或验收，本指南和本机发布验证不能代替现场上线检查。
+临时启用 web.config 的 stdoutLogEnabled 排查启动问题时，为单独日志目录授予应用池写权限。排查结束后关闭该选项，并限制日志访问权限。

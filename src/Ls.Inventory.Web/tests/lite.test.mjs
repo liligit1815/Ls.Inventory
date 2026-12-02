@@ -535,9 +535,8 @@ test('overview rejects empty, fractional and out-of-range days without sending q
   assert.equal(calls,3)
 })
 
-test('calendar dates include empty days, cross months and years, and align Monday to Sunday',()=>{
+test('matrix dates include empty days and span month, year and leap-day boundaries',()=>{
   assert.deepEqual(Array.from(overview.calendarDates('2025-12-30','2026-01-02')),['2025-12-30','2025-12-31','2026-01-01','2026-01-02'])
-  assert.equal(overview.calendarPadding('2026-09-14'),0);assert.equal(overview.calendarPadding('2026-09-20'),6)
   assert.equal(overview.calendarDates('2024-02-28','2024-03-01').length,3)
 })
 
@@ -553,17 +552,6 @@ test('matrix aligns daily quantities by product id and date including empty days
   vm.selectedIds.value=['c'];assert.equal(vm.tableRows.value[0].days.every(day=>!day.movement),true)
   vm.onlyWithActivity.value=true;assert.equal(vm.tableRows.value.length,0)
 })
-
-test('daily cards total each unit separately and retain negative and zero net changes',()=>{
-  const item=(unit,inbound,outbound)=>({product:{unit},movement:{date:'2026-09-20',productId:unit,inbound,outbound,inboundCount:1,outboundCount:1}})
-  const result=overview.summarizeDay([item('箱',100,30),item('箱',80,100),item('个',2,9),item('件',7,7)])
-  assert.equal(result.units.length,3)
-  const boxes=result.units.find(x=>x.unit==='箱');assert.equal(boxes.inbound,180);assert.equal(boxes.outbound,130);assert.equal(boxes.netChange,50)
-  assert.equal(result.units.find(x=>x.unit==='个').netChange,-7);assert.equal(result.units.find(x=>x.unit==='件').netChange,0)
-  assert.equal(result.inboundCount,4);assert.equal(result.outboundCount,4)
-  const empty=overview.summarizeDay([]);assert.equal(empty.units.length,0);assert.equal(empty.inboundCount,0);assert.equal(empty.outboundCount,0)
-})
-
 
 test('entry opened from history carries only product and direction, never historical quantity',()=>{
   const vm=dashboard(async()=>{})
