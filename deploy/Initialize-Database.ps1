@@ -1,4 +1,4 @@
-# Requires Windows PowerShell 5.1 and the PostgreSQL command-line client.
+﻿# Requires Windows PowerShell 5.1 and the PostgreSQL command-line client.
 [CmdletBinding()]
 param(
     [string]$SitePath = $PSScriptRoot,
